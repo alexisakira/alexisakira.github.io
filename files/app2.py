@@ -107,13 +107,16 @@ def problems():
 
 
 
-# Hide the +/- buttons of number boxes, so that users type the numbers. The Compute button is Emory Blue
-# (Pantone 280, RGB 1, 33, 105).
+# Hide the +/- buttons of number boxes, so that users type the numbers. The Compute button and the selected
+# radio button are Emory Blue (Pantone 280, RGB 1, 33, 105).
 st.markdown("""
     <style>
     [data-testid="stNumberInputStepUp"], [data-testid="stNumberInputStepDown"] { display: none; }
     [data-testid="stBaseButton-primary"], button[kind="primary"] {
         background-color: #012169; border-color: #012169; color: #FFFFFF;
+    }
+    [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {
+        background-color: #012169 !important; border-color: #012169 !important;
     }
     [data-testid="stBaseButton-primary"]:hover, button[kind="primary"]:hover {
         background-color: #0A3A8C; border-color: #0A3A8C; color: #FFFFFF;
@@ -136,9 +139,9 @@ join_year = col2.number_input(
     "Year you started at your current school", value=None, step=1, format="%d", placeholder="YYYY",
     help="The year you started your tenure-track or tenured job at your current school.")
 department = st.selectbox(
-    "Department", list(DEPARTMENTS) + [NOT_LISTED], index=None, placeholder="Choose your department",
+    "Department", [NOT_LISTED] + list(DEPARTMENTS), index=None, placeholder="Choose your department",
     help="We use the 2025 U.S. News peer assessment score of the department. If your department is not listed, "
-         "choose the last option and enter the score.")
+         "choose the first option and enter the score.")
 if department == NOT_LISTED:
     score = st.number_input(
         "U.S. News peer assessment score of your economics department",
